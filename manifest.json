@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "BugReel — 前端测试录制器",
+  "version": "2.0.0",
+  "description": "一键录制网页操作、网络请求、Console、JS 异常与性能，本地生成可追溯报告、录屏与 HAR，一键交给 AI 分析。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "storage",
+    "clipboardWrite",
+    "scripting",
+    "tabCapture",
+    "offscreen",
+    "downloads",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BugReel — 前端测试录制器",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/tracker.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
